@@ -2,6 +2,8 @@
 
 App comercial de Orbit para partners Finnegans. Incluye CRM, estudio de propuestas A4, agenda de enero 2027 y centro de recursos.
 
+La versión publicada está en [Orbit Studio](https://orbit-studio.apps.grok.bot).
+
 ## Cómo correrla
 
 1. `npm install`

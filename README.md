@@ -6,6 +6,8 @@ Hub comercial central de Orbit para Santiago Waisbein. Acá está el espacio de 
 
 La app web vive en `orbit-studio/`. Sirve para seguir el CRM de partners, armar propuestas A4, marcar la agenda de enero 2027 y abrir los recursos comerciales.
 
+La versión publicada está en [Orbit Studio](https://orbit-studio.apps.grok.bot).
+
 Para correrla en tu máquina
 
 1. Entrá a la carpeta `orbit-studio`.
@@ -25,7 +27,17 @@ La base local queda embebida en la propia app, sin un servidor externo. También
 
 ## Material pesado
 
-Los videos MP4, los PDF y los PPTX no van en este repositorio. Están en el OneDrive privado de Orbit, carpeta `Orbit-Ventas/`. Usá esa carpeta para piezas comerciales pesadas y dejá acá el índice, la app y los enlaces de trabajo.
+Los videos MP4, los PDF y los PPTX no van en este repositorio. Están en el Google Drive privado de `santiwp@gmail.com`. Esas carpetas son privadas y solo abren con esa cuenta.
+
+- [Carpeta principal Orbit-Ventas](https://drive.google.com/drive/folders/1WuUKJ8KatKTeDPnbjWExDn1hXKx71fNI) con 27 archivos, incluye README
+- [Videos](https://drive.google.com/drive/folders/1JhpxbmqFojuPoVecGboj4aI56umXFM5s) con el institucional y 4 verticales de WhatsApp
+- [Presentaciones](https://drive.google.com/drive/folders/1RxeCEcFcTtDUsAFz7BaWlDXkLBhi9H2I) con Partners 2027 v3 y Payroll Grexus v3, en PPTX y PDF
+- [Propuestas](https://drive.google.com/drive/folders/1pabGiJSx9yPAVD64_fdBAacPEoe_34zT) con el PDF y el video de EA Consultoría, más la carpeta del generador
+- [Generador de Propuestas](https://drive.google.com/drive/folders/1DkSQKdGOliAWVeELx75A2ZyACymtt4DA) con el script Python, el catálogo y un ejemplo
+- [CRM](https://drive.google.com/drive/folders/1nc8GXIPqtFTdUQCfgNI9hDgCKX1nsruT) con los archivos JSON master y de campañas
+- [Dossiers Enero 2027](https://drive.google.com/drive/folders/1wt_oyP05Uli8Xw9Sq9t8zuS7aiZD-hVt) con MD y JSON
+- [Laboratorio Finnegans](https://drive.google.com/drive/folders/1A7k_Oj1G_-0ec2bC4ykMNDcliXcLTLDe) con guías y mapa del repo
+- [Marca](https://drive.google.com/drive/folders/1TELbq5SNWAj6wuL1NNc-vR0m1Jx6Mhtj) con los logos de Orbit
 
 ## Repositorio técnico
 
