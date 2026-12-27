@@ -5,13 +5,16 @@ import { CATALOGO } from "@/lib/catalog";
 import { api } from "@/lib/client";
 import { fmtUsd, isIaSensitivePartner, sinDosPuntos } from "@/lib/copy";
 import { proposalPlainText, proposalTotals } from "@/lib/proposal";
+import { ROI_PREFILL_KEY, type RoiPrefill } from "@/lib/roi";
 import type { Partner, ProposalDraft, ProposalItem, SavedProposal, WorkspaceSnapshot } from "@/lib/types";
 
 export default function PropuestasPage() {
   const [partners, setPartners] = useState<Partner[]>([]);
   const [history, setHistory] = useState<SavedProposal[]>([]);
   const [partnerId, setPartnerId] = useState("");
+  const [clientName, setClientName] = useState("");
   const [title, setTitle] = useState("Desarrollos a medida sobre Finnegans");
+  const [extraItem, setExtraItem] = useState<ProposalItem | null>(null);
   const [listRate, setListRate] = useState(37);
   const [customRate, setCustomRate] = useState(34);
   const [showPrices, setShowPrices] = useState(true);
@@ -34,22 +37,46 @@ export default function PropuestasPage() {
   }
 
   useEffect(() => {
-    reload().catch(() => setMessage("No se pudo cargar el estudio"));
+    reload()
+      .then(() => {
+        const raw = sessionStorage.getItem(ROI_PREFILL_KEY);
+        if (!raw) return;
+        sessionStorage.removeItem(ROI_PREFILL_KEY);
+        const prefill = JSON.parse(raw) as RoiPrefill;
+        setPartnerId(prefill.partnerId || "");
+        if (prefill.clientName) setClientName(prefill.clientName);
+        if (prefill.title) setTitle(prefill.title);
+        if (prefill.rate) setCustomRate(prefill.rate);
+        if (prefill.hours) {
+          setSelected({});
+          setExtraItem({
+            id: "roi-desarrollo",
+            nombre: "Desarrollo a medida sobre Finnegans",
+            descripcion: "Desarrollo armado a partir del simulador de ahorro para esta conversación.",
+            horas: prefill.hours,
+          });
+        }
+        setMessage("Datos del simulador cargados en la propuesta");
+      })
+      .catch(() => setMessage("No se pudo cargar el estudio"));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const partner = partners.find((p) => p.id === partnerId);
-  const items: ProposalItem[] = CATALOGO.filter((p) => selected[p.id]).map((p) => ({
-    id: p.id,
-    nombre: p.nombre,
-    descripcion: p.descripcion,
-    horas: hours[p.id] ?? p.horasBase,
-  }));
+  const items: ProposalItem[] = [
+    ...CATALOGO.filter((p) => selected[p.id]).map((p) => ({
+      id: p.id,
+      nombre: p.nombre,
+      descripcion: p.descripcion,
+      horas: hours[p.id] ?? p.horasBase,
+    })),
+    ...(extraItem ? [extraItem] : []),
+  ];
 
   const draft: ProposalDraft = useMemo(
     () => ({
       partnerId,
-      partnerName: partner?.name ?? "Partner",
+      partnerName: clientName || partner?.name || "Partner",
       contactName: partner?.contact ?? "",
       title,
       listRate,
@@ -59,7 +86,7 @@ export default function PropuestasPage() {
       validezDias,
       items,
     }),
-    [partnerId, partner, title, listRate, customRate, showPrices, showListRate, validezDias, items],
+    [partnerId, partner, clientName, title, listRate, customRate, showPrices, showListRate, validezDias, items],
   );
   const totals = useMemo(() => proposalTotals(draft), [draft]);
   const iaWarning = Boolean(selected["bot-pedidos-whatsapp-ia"] && partner && isIaSensitivePartner(partner.name));
@@ -83,7 +110,14 @@ export default function PropuestasPage() {
             <div className="toolbar">
               <label className="field">
                 <span>Partner</span>
-                <select value={partnerId} onChange={(e) => setPartnerId(e.target.value)}>
+                <select
+                  value={partnerId}
+                  onChange={(e) => {
+                    setPartnerId(e.target.value);
+                    const found = partners.find((p) => p.id === e.target.value);
+                    if (found) setClientName(found.name);
+                  }}
+                >
                   {partners.map((p) => (
                     <option key={p.id} value={p.id}>
                       {p.name}
@@ -150,6 +184,20 @@ export default function PropuestasPage() {
                 </label>
               </div>
             ))}
+            {extraItem ? (
+              <div className="kanban-card">
+                <strong>{extraItem.nombre}</strong>
+                <p>{extraItem.descripcion}</p>
+                <label className="field" style={{ maxWidth: 160, marginTop: 8 }}>
+                  <span>Horas estimadas</span>
+                  <input
+                    type="number"
+                    value={extraItem.horas}
+                    onChange={(e) => setExtraItem({ ...extraItem, horas: Number(e.target.value) || 0 })}
+                  />
+                </label>
+              </div>
+            ) : null}
             <div className="toolbar" style={{ marginTop: 12 }}>
               <button className="btn mint" onClick={() => window.print()}>
                 Exportar PDF A4

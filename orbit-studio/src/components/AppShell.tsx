@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 const LINKS = [
   { href: "/", label: "CRM Partners" },
   { href: "/propuestas", label: "Estudio de propuestas" },
+  { href: "/roi", label: "Simulador ROI" },
   { href: "/agenda", label: "Agenda enero 2027" },
   { href: "/recursos", label: "Centro de recursos" },
 ];
