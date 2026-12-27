@@ -1,0 +1,11 @@
+{
+  "partners": [
+    {
+      "nombre": "Partner de prueba",
+      "contacto": "Contacto demo",
+      "mail": "demo@ejemplo.com",
+      "etapa": "En conversación",
+      "notas": "Fila de ejemplo para probar la importación"
+    }
+  ]
+}
